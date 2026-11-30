@@ -119,8 +119,9 @@ namespace on_top_clock
             DateTime target = new DateTime(DateTime.Now.Year, 12, 31, 23, 59, 59);
             TimeSpan span = target - DateTime.Now;
 
+            // 修正：DateTime.Now.Year を使って現在の年を動的に反映させる
             string countdownText =
-                $"2025年が終わるまであと {span.Days}日 {span.Hours}時間 {span.Minutes}分 {span.Seconds}秒";
+                $"{DateTime.Now.Year}年が終わるまであと {span.Days}日 {span.Hours}時間 {span.Minutes}分 {span.Seconds}秒";
 
             using Font font = new Font("Segoe UI", 48, FontStyle.Bold);
             using Font fontSmall = new Font("Segoe UI", 16, FontStyle.Bold);
@@ -140,7 +141,7 @@ namespace on_top_clock
         private void Form1_Load(object sender, EventArgs e)
         {
             var screen = Screen.PrimaryScreen.Bounds;
-            double win_x = (0.745 * screen.Width);
+            double win_x = (0.72 * screen.Width);
             int window_x = (int)win_x;
             double win_y = (0.825 * screen.Height);
             int window_y = (int)win_y;
